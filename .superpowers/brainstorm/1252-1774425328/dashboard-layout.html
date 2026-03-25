@@ -1,0 +1,127 @@
+<h2>Dashboard Layout — Which arrangement works best?</h2>
+<p class="subtitle">7 widgets on a 16:9 widescreen display. Click to select your preferred layout.</p>
+
+<div class="cards">
+  <div class="card" data-choice="layout-a" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#1a1a2e;border-radius:8px;padding:16px;font-family:monospace;font-size:11px;color:#e0e0e0;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;grid-template-rows:auto auto;gap:8px;">
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">CREW POSITION</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Role assignments</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">FAULT REQUESTS</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Open faults</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">STATION ORDERS</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Procurement</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">WEATHER</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Current + forecast</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">HANDOVER NOTES</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Checklist + notes</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">CALENDAR</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Events + shifts</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;grid-column: span 2;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">WORKS REQUESTS</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Facility maintenance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A) Even Grid (4x2)</h3>
+      <p>Uniform 4-column grid. All widgets equal size. Clean and balanced. Works Requests spans 2 columns on bottom row.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="layout-b" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#1a1a2e;border-radius:8px;padding:16px;font-family:monospace;font-size:11px;color:#e0e0e0;">
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto auto;gap:8px;">
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;grid-row:span 2;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">CREW POSITION</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Role assignments<br/>(large widget)</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">FAULT REQUESTS</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Open faults</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">WEATHER</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Current + forecast</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">STATION ORDERS</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Procurement</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">HANDOVER</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Notes</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">CALENDAR</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Events + shifts</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">WORKS REQUESTS</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Facility</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B) Priority Layout</h3>
+      <p>Crew Position gets a large hero widget (left half). Other widgets fill the right side in a smaller grid. Emphasizes the most-viewed data.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="layout-c" onclick="toggleSelect(this)">
+    <div class="card-image">
+      <div style="background:#1a1a2e;border-radius:8px;padding:16px;font-family:monospace;font-size:11px;color:#e0e0e0;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;gap:8px;">
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;grid-column:span 2;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">CREW POSITION</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Role assignments (wide)</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">WEATHER</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Current + forecast</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">HANDOVER NOTES</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Checklist + notes</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">CALENDAR</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Events + shifts</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">FAULT REQUESTS</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Open faults</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">STATION ORDERS</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Procurement</div>
+          </div>
+          <div style="background:#16213e;border:1px solid #0f3460;border-radius:6px;padding:12px;text-align:center;">
+            <div style="color:#e94560;font-weight:bold;font-size:10px;">WORKS REQUESTS</div>
+            <div style="color:#888;font-size:9px;margin-top:4px;">Facility maintenance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C) Tiered 3-Column</h3>
+      <p>3-column grid with Crew Position spanning 2 columns at top. Balanced hierarchy — key info is prominent but all widgets get decent space.</p>
+    </div>
+  </div>
+</div>
