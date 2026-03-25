@@ -128,3 +128,153 @@
     @apply font-sans;
   }
 }
+
+/* --- Light Theme (default) --- */
+:root {
+  --bg-base: #F2F0ED;
+  --bg-surface: rgba(255, 255, 255, 0.72);
+  --bg-surface-hover: rgba(255, 255, 255, 0.88);
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-card: rgba(0, 0, 0, 0.08);
+
+  --text-primary: #1A1A1A;
+  --text-secondary: #6B6B6B;
+  --text-muted: #9E9E9E;
+
+  --accent-red: #C8352E;
+  --accent-red-soft: rgba(200, 53, 46, 0.08);
+  --accent-blue: #2563EB;
+  --accent-green: #16A34A;
+  --accent-amber: #D97706;
+  --accent-red-alert: #DC2626;
+
+  --shadow-ambient: 0 8px 32px rgba(0, 0, 0, 0.04);
+  --shadow-direct: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-contact: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-lifted: 0 12px 40px rgba(0, 0, 0, 0.08);
+
+  --radius-card: 16px;
+  --radius-inner: 10px;
+  --radius-badge: 8px;
+}
+
+/* --- Dark Theme (Navy) --- */
+[data-theme="dark"] {
+  --bg-base: #0B1623;
+  --bg-surface: rgba(22, 42, 62, 0.72);
+  --bg-surface-hover: rgba(22, 42, 62, 0.88);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-card: rgba(100, 181, 246, 0.12);
+
+  --text-primary: #F0F0F0;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  --accent-red: #EF5350;
+  --accent-blue: #64B5F6;
+  --accent-green: #66BB6A;
+  --accent-amber: #FFB74D;
+  --accent-red-alert: #F44336;
+
+  --shadow-ambient: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --shadow-direct: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lifted: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 1px rgba(100, 181, 246, 0.2);
+}
+
+/* --- Base --- */
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('/noise.svg');
+  background-repeat: repeat;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Radial gradient background */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.04) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* --- Glass Card --- */
+.glass-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-ambient), var(--shadow-direct);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.4s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lifted);
+  background: var(--bg-surface-hover);
+}
+
+/* --- Status Badges --- */
+.badge-urgent { background: rgba(220, 38, 38, 0.1); color: var(--accent-red-alert); }
+.badge-standard { background: rgba(217, 119, 6, 0.1); color: var(--accent-amber); }
+.badge-low { background: rgba(22, 163, 74, 0.1); color: var(--accent-green); }
+.badge-present { background: rgba(22, 163, 74, 0.1); color: var(--accent-green); }
+.badge-absent { background: rgba(158, 158, 158, 0.1); color: var(--text-muted); }
+.badge-new { background: rgba(37, 99, 235, 0.1); color: var(--accent-blue); }
+.badge-in-progress { background: rgba(217, 119, 6, 0.1); color: var(--accent-amber); }
+.badge-completed { background: rgba(22, 163, 74, 0.1); color: var(--accent-green); }
+
+/* --- Widget Header --- */
+.widget-title {
+  font-weight: 600;
+  border-left: 3px solid var(--accent-red);
+  padding-left: 0.75rem;
+  font-size: clamp(0.875rem, 1vw, 1.125rem);
+}
+
+/* --- Staggered Load Animation --- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.widget-animate {
+  animation: fadeInUp 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+/* --- Data Refresh Transition --- */
+.data-fade {
+  transition: opacity 0.3s ease;
+}
+
+/* --- react-grid-layout overrides --- */
+.react-grid-layout {
+  position: relative;
+}
+.react-grid-item {
+  transition: all 200ms ease;
+}
+.react-grid-item.react-draggable-dragging {
+  z-index: 100;
+  transition: none;
+}
+.react-grid-placeholder {
+  background: var(--accent-red-soft) !important;
+  border-radius: var(--radius-card) !important;
+  border: 2px dashed var(--accent-red) !important;
+  opacity: 0.3 !important;
+}
