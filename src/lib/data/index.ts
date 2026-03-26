@@ -7,11 +7,14 @@ export function getDataProvider(): DataProvider {
   if (!provider) {
     const source = process.env.NEXT_PUBLIC_DATA_SOURCE || 'local'
     if (source === 'supabase') {
-      throw new Error('Supabase provider not yet implemented. Set NEXT_PUBLIC_DATA_SOURCE=local')
+      // Dynamic import to avoid loading supabase client when not needed
+      const { SupabaseProvider } = require('./supabase-provider')
+      provider = new SupabaseProvider()
+    } else {
+      provider = new LocalStorageProvider()
     }
-    provider = new LocalStorageProvider()
   }
-  return provider
+  return provider!
 }
 
 export type { DataProvider } from './provider'
