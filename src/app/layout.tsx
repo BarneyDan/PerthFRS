@@ -1,26 +1,29 @@
 import type { Metadata } from 'next'
-import { Outfit, DM_Sans, JetBrains_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, Instrument_Sans, Fira_Code } from 'next/font/google'
 import { ThemeProvider } from 'next-themes'
 import { QueryProvider } from '@/components/providers/QueryProvider'
 import { Header } from '@/components/Header'
 import './globals.css'
 
-const outfit = Outfit({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  variable: '--font-outfit',
+  variable: '--font-bricolage',
   display: 'swap',
+  weight: ['400', '500', '600', '700', '800'],
 })
 
-const dmSans = DM_Sans({
+const instrument = Instrument_Sans({
   subsets: ['latin'],
-  variable: '--font-dm-sans',
+  variable: '--font-instrument',
   display: 'swap',
+  weight: ['400', '500', '600', '700'],
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const firaCode = Fira_Code({
   subsets: ['latin'],
-  variable: '--font-jetbrains-mono',
+  variable: '--font-fira-code',
   display: 'swap',
+  weight: ['400', '500'],
 })
 
 export const metadata: Metadata = {
@@ -31,11 +34,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${outfit.variable} ${dmSans.variable} ${jetbrainsMono.variable} antialiased`}>
+      <body className={`${bricolage.variable} ${instrument.variable} ${firaCode.variable} antialiased`}>
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}>
           <QueryProvider>
             <Header />
-            <main className="pt-14">
+            <main className="pt-16">
               {children}
             </main>
           </QueryProvider>

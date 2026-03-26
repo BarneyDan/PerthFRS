@@ -7,9 +7,11 @@ export function QueryProvider({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 10_000,
-        retry: 3,
-        refetchOnWindowFocus: false, // wall-mounted display — no focus changes
+        staleTime: 60_000,
+        gcTime: 300_000,
+        retry: 2,
+        refetchOnWindowFocus: false,
+        refetchOnReconnect: false,
       },
     },
   }))

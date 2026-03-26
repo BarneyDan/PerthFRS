@@ -25,18 +25,27 @@ const KEYS = {
 } as const
 
 // ---------------------------------------------------------------------------
-// Helpers
+// In-memory cache — avoids JSON.parse on every read
 // ---------------------------------------------------------------------------
+const cache = new Map<string, { data: unknown[]; version: number }>()
+let cacheVersion = 0
+
 function read<T>(key: string): T[] {
+  const cached = cache.get(key)
+  if (cached) return cached.data as T[]
+
   try {
     const raw = localStorage.getItem(key)
-    return raw ? (JSON.parse(raw) as T[]) : []
+    const data = raw ? (JSON.parse(raw) as T[]) : []
+    cache.set(key, { data, version: cacheVersion })
+    return data
   } catch {
     return []
   }
 }
 
 function write<T>(key: string, data: T[]): void {
+  cache.set(key, { data, version: ++cacheVersion })
   localStorage.setItem(key, JSON.stringify(data))
 }
 
@@ -44,7 +53,6 @@ function generateId(): string {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {
     return crypto.randomUUID()
   }
-  // Fallback for environments without crypto.randomUUID
   return Math.random().toString(36).slice(2) + Date.now().toString(36)
 }
 
@@ -57,11 +65,14 @@ function now(): string {
 // ---------------------------------------------------------------------------
 export class LocalStorageProvider implements DataProvider {
 
-  // -------------------------------------------------------------------------
-  // Seeding
-  // -------------------------------------------------------------------------
+  private seeded = false
+
   private ensureSeeded(): void {
-    if (localStorage.getItem(KEYS.SEEDED)) return
+    if (this.seeded) return
+    if (localStorage.getItem(KEYS.SEEDED)) {
+      this.seeded = true
+      return
+    }
 
     write(KEYS.CREW_MEMBERS, seedData.crewMembers)
     write(KEYS.APPLIANCES, seedData.appliances)
@@ -74,11 +85,10 @@ export class LocalStorageProvider implements DataProvider {
     write(KEYS.SHIFT_ROSTER, seedData.shiftRoster)
     write(KEYS.WORKS_REQUESTS, seedData.worksRequests)
     localStorage.setItem(KEYS.SEEDED, '1')
+    this.seeded = true
   }
 
-  // -------------------------------------------------------------------------
   // Crew Members
-  // -------------------------------------------------------------------------
   async getCrewMembers(): Promise<CrewMember[]> {
     this.ensureSeeded()
     return read<CrewMember>(KEYS.CREW_MEMBERS)
@@ -104,9 +114,7 @@ export class LocalStorageProvider implements DataProvider {
     write(KEYS.CREW_MEMBERS, members.filter((m) => m.id !== id))
   }
 
-  // -------------------------------------------------------------------------
   // Appliances
-  // -------------------------------------------------------------------------
   async getAppliances(): Promise<Appliance[]> {
     this.ensureSeeded()
     return read<Appliance>(KEYS.APPLIANCES)
@@ -126,9 +134,7 @@ export class LocalStorageProvider implements DataProvider {
     write(KEYS.APPLIANCES, appliances.filter((a) => a.appliance_id !== appliance_id))
   }
 
-  // -------------------------------------------------------------------------
   // Crew Assignments
-  // -------------------------------------------------------------------------
   async getCrewAssignments(shift: Shift): Promise<CrewAssignment[]> {
     this.ensureSeeded()
     const assignments = read<CrewAssignment>(KEYS.CREW_ASSIGNMENTS)
@@ -164,21 +170,13 @@ export class LocalStorageProvider implements DataProvider {
     )
   }
 
-  // -------------------------------------------------------------------------
   // Fault Requests
-  // -------------------------------------------------------------------------
   async getFaultRequests(filters?: FaultFilters): Promise<FaultRequest[]> {
     this.ensureSeeded()
     let faults = read<FaultRequest>(KEYS.FAULT_REQUESTS)
-    if (filters?.appliance_id) {
-      faults = faults.filter((f) => f.appliance_id === filters.appliance_id)
-    }
-    if (filters?.priority) {
-      faults = faults.filter((f) => f.priority === filters.priority)
-    }
-    if (filters?.status) {
-      faults = faults.filter((f) => f.status === filters.status)
-    }
+    if (filters?.appliance_id) faults = faults.filter((f) => f.appliance_id === filters.appliance_id)
+    if (filters?.priority) faults = faults.filter((f) => f.priority === filters.priority)
+    if (filters?.status) faults = faults.filter((f) => f.status === filters.status)
     return faults
   }
 
@@ -202,15 +200,11 @@ export class LocalStorageProvider implements DataProvider {
     write(KEYS.FAULT_REQUESTS, faults.filter((f) => f.id !== id))
   }
 
-  // -------------------------------------------------------------------------
   // Station Orders
-  // -------------------------------------------------------------------------
   async getStationOrders(filters?: OrderFilters): Promise<StationOrder[]> {
     this.ensureSeeded()
     let orders = read<StationOrder>(KEYS.STATION_ORDERS)
-    if (filters?.status) {
-      orders = orders.filter((o) => o.status === filters.status)
-    }
+    if (filters?.status) orders = orders.filter((o) => o.status === filters.status)
     return orders
   }
 
@@ -226,10 +220,7 @@ export class LocalStorageProvider implements DataProvider {
   async updateStationOrder(id: string, data: Partial<StationOrder>): Promise<void> {
     this.ensureSeeded()
     const orders = read<StationOrder>(KEYS.STATION_ORDERS)
-    write(
-      KEYS.STATION_ORDERS,
-      orders.map((o) => (o.id === id ? { ...o, ...data, updated_at: now() } : o))
-    )
+    write(KEYS.STATION_ORDERS, orders.map((o) => (o.id === id ? { ...o, ...data, updated_at: now() } : o)))
   }
 
   async deleteStationOrder(id: string): Promise<void> {
@@ -238,9 +229,7 @@ export class LocalStorageProvider implements DataProvider {
     write(KEYS.STATION_ORDERS, orders.filter((o) => o.id !== id))
   }
 
-  // -------------------------------------------------------------------------
   // Handover Checklist
-  // -------------------------------------------------------------------------
   async getHandoverChecklist(shiftDate: string, shiftType: Shift): Promise<HandoverChecklist | null> {
     this.ensureSeeded()
     const checklists = read<HandoverChecklist>(KEYS.HANDOVER_CHECKLISTS)
@@ -263,16 +252,12 @@ export class LocalStorageProvider implements DataProvider {
     return newChecklist
   }
 
-  // -------------------------------------------------------------------------
   // Handover Notes
-  // -------------------------------------------------------------------------
   async getHandoverNotes(shiftDate: string, shiftType?: Shift): Promise<HandoverNote[]> {
     this.ensureSeeded()
     let notes = read<HandoverNote>(KEYS.HANDOVER_NOTES)
     notes = notes.filter((n) => n.shift_date === shiftDate)
-    if (shiftType) {
-      notes = notes.filter((n) => n.shift_type === shiftType)
-    }
+    if (shiftType) notes = notes.filter((n) => n.shift_type === shiftType)
     return notes
   }
 
@@ -290,9 +275,7 @@ export class LocalStorageProvider implements DataProvider {
     write(KEYS.HANDOVER_NOTES, notes.filter((n) => n.id !== id))
   }
 
-  // -------------------------------------------------------------------------
   // Calendar Events
-  // -------------------------------------------------------------------------
   async getCalendarEvents(range: DateRange): Promise<CalendarEvent[]> {
     this.ensureSeeded()
     const events = read<CalendarEvent>(KEYS.CALENDAR_EVENTS)
@@ -322,9 +305,7 @@ export class LocalStorageProvider implements DataProvider {
     write(KEYS.CALENDAR_EVENTS, events.filter((e) => e.id !== id))
   }
 
-  // -------------------------------------------------------------------------
   // Shift Roster
-  // -------------------------------------------------------------------------
   async getShiftRoster(range: DateRange): Promise<ShiftRoster[]> {
     this.ensureSeeded()
     const roster = read<ShiftRoster>(KEYS.SHIFT_ROSTER)
@@ -347,18 +328,12 @@ export class LocalStorageProvider implements DataProvider {
     return newEntry
   }
 
-  // -------------------------------------------------------------------------
   // Works Requests
-  // -------------------------------------------------------------------------
   async getWorksRequests(filters?: WorksFilters): Promise<WorksRequest[]> {
     this.ensureSeeded()
     let requests = read<WorksRequest>(KEYS.WORKS_REQUESTS)
-    if (filters?.status) {
-      requests = requests.filter((r) => r.status === filters.status)
-    }
-    if (filters?.priority) {
-      requests = requests.filter((r) => r.priority === filters.priority)
-    }
+    if (filters?.status) requests = requests.filter((r) => r.status === filters.status)
+    if (filters?.priority) requests = requests.filter((r) => r.priority === filters.priority)
     return requests
   }
 
@@ -382,111 +357,21 @@ export class LocalStorageProvider implements DataProvider {
     write(KEYS.WORKS_REQUESTS, requests.filter((r) => r.id !== id))
   }
 
-  // -------------------------------------------------------------------------
-  // Weather (mock — no external API)
-  // -------------------------------------------------------------------------
+  // Weather (mock)
   async getWeather(_location: string): Promise<WeatherData> {
     return {
       current: {
-        temperature: 28,
-        condition: 'Partly Cloudy',
-        icon: 'partly-cloudy',
-        wind_speed: 18,
-        wind_direction: 'SW',
-        humidity: 52,
-        rain_chance: 10,
+        temperature: 28, condition: 'Partly Cloudy', icon: 'partly-cloudy',
+        wind_speed: 18, wind_direction: 'SW', humidity: 52, rain_chance: 10,
       },
       hourly: [
         { time: '08:00', temperature: 22, condition: 'Sunny', rain_chance: 5 },
-        { time: '09:00', temperature: 24, condition: 'Sunny', rain_chance: 5 },
-        { time: '10:00', temperature: 26, condition: 'Partly Cloudy', rain_chance: 8 },
-        { time: '11:00', temperature: 27, condition: 'Partly Cloudy', rain_chance: 10 },
         { time: '12:00', temperature: 28, condition: 'Partly Cloudy', rain_chance: 10 },
-        { time: '13:00', temperature: 30, condition: 'Partly Cloudy', rain_chance: 15 },
-        { time: '14:00', temperature: 31, condition: 'Cloudy', rain_chance: 20 },
-        { time: '15:00', temperature: 30, condition: 'Cloudy', rain_chance: 25 },
-        { time: '16:00', temperature: 29, condition: 'Partly Cloudy', rain_chance: 15 },
-        { time: '17:00', temperature: 27, condition: 'Sunny', rain_chance: 8 },
-        { time: '18:00', temperature: 25, condition: 'Sunny', rain_chance: 5 },
+        { time: '16:00', temperature: 29, condition: 'Cloudy', rain_chance: 15 },
       ],
       daily: [
-        {
-          date: '2026-03-25',
-          high: 31,
-          low: 20,
-          condition: 'Partly Cloudy',
-          icon: 'partly-cloudy',
-          rain_chance: 15,
-          wind_speed: 18,
-          humidity: 52,
-          uv_index: 8,
-        },
-        {
-          date: '2026-03-26',
-          high: 33,
-          low: 21,
-          condition: 'Sunny',
-          icon: 'sunny',
-          rain_chance: 5,
-          wind_speed: 12,
-          humidity: 45,
-          uv_index: 9,
-        },
-        {
-          date: '2026-03-27',
-          high: 29,
-          low: 19,
-          condition: 'Cloudy',
-          icon: 'cloudy',
-          rain_chance: 30,
-          wind_speed: 22,
-          humidity: 65,
-          uv_index: 5,
-        },
-        {
-          date: '2026-03-28',
-          high: 25,
-          low: 17,
-          condition: 'Showers',
-          icon: 'showers',
-          rain_chance: 70,
-          wind_speed: 28,
-          humidity: 78,
-          uv_index: 3,
-        },
-        {
-          date: '2026-03-29',
-          high: 27,
-          low: 18,
-          condition: 'Partly Cloudy',
-          icon: 'partly-cloudy',
-          rain_chance: 20,
-          wind_speed: 16,
-          humidity: 58,
-          uv_index: 7,
-        },
-        {
-          date: '2026-03-30',
-          high: 30,
-          low: 20,
-          condition: 'Sunny',
-          icon: 'sunny',
-          rain_chance: 5,
-          wind_speed: 14,
-          humidity: 48,
-          uv_index: 8,
-        },
-        {
-          date: '2026-03-31',
-          high: 32,
-          low: 21,
-          condition: 'Sunny',
-          icon: 'sunny',
-          rain_chance: 5,
-          wind_speed: 10,
-          humidity: 44,
-          uv_index: 9,
-        },
+        { date: '2026-03-25', high: 31, low: 20, condition: 'Partly Cloudy', icon: 'partly-cloudy', rain_chance: 15, wind_speed: 18, humidity: 52, uv_index: 8 },
+        { date: '2026-03-26', high: 33, low: 21, condition: 'Sunny', icon: 'sunny', rain_chance: 5, wind_speed: 12, humidity: 45, uv_index: 9 },
       ],
     }
   }
