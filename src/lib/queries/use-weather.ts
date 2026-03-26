@@ -1,13 +1,12 @@
 'use client'
-import { useQuery } from '@tanstack/react-query'
-import { getDataProvider } from '@/lib/data'
 
-const provider = getDataProvider()
+import { useQuery } from '@tanstack/react-query'
+import { fetchWeather } from '@/lib/weather'
 
 export function useWeather(location: string) {
   return useQuery({
     queryKey: ['weather', location],
-    queryFn: () => provider.getWeather(location),
+    queryFn: () => fetchWeather(),
     refetchInterval: 300_000,
   })
 }
