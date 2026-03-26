@@ -5,6 +5,7 @@ import { useFaultRequests } from '@/lib/queries/use-faults'
 import { useAppliances } from '@/lib/queries/use-crew'
 import type { FaultPriority, FaultStatus } from '@/lib/data/types'
 import { BackToDashboard } from './BackToDashboard'
+import { PageTransition } from '@/components/PageTransition'
 import {
   Select,
   SelectTrigger,
@@ -141,6 +142,7 @@ export function FaultsFullPage() {
   }
 
   return (
+    <PageTransition>
     <div className="p-6 max-w-7xl mx-auto">
       <BackToDashboard />
       <h1
@@ -317,5 +319,6 @@ export function FaultsFullPage() {
         </div>
       )}
     </div>
+    </PageTransition>
   )
 }

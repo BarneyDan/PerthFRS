@@ -10,6 +10,7 @@ import {
 } from '@/lib/queries/use-crew'
 import type { Shift, CrewAssignment } from '@/lib/data/types'
 import { BackToDashboard } from './BackToDashboard'
+import { PageTransition } from '@/components/PageTransition'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import {
   Select,
@@ -111,6 +112,7 @@ export function CrewFullPage() {
   )
 
   return (
+    <PageTransition>
     <div className="p-6 max-w-7xl mx-auto">
       <BackToDashboard />
       <h1
@@ -232,6 +234,7 @@ export function CrewFullPage() {
         </TabsContent>
       </Tabs>
     </div>
+    </PageTransition>
   )
 }
 

@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useCalendarEvents, useShiftRoster } from '@/lib/queries/use-calendar'
 import type { EventType } from '@/lib/data/types'
 import { BackToDashboard } from './BackToDashboard'
+import { PageTransition } from '@/components/PageTransition'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 const EVENT_TYPES: EventType[] = ['training', 'drill', 'inspection', 'meeting', 'other']
@@ -195,6 +196,7 @@ export function CalendarFullPage() {
   const todayStr = today.toISOString().split('T')[0]
 
   return (
+    <PageTransition>
     <div className="p-6 max-w-7xl mx-auto">
       <BackToDashboard />
       <h1
@@ -370,5 +372,6 @@ export function CalendarFullPage() {
         </div>
       )}
     </div>
+    </PageTransition>
   )
 }

@@ -3,11 +3,13 @@
 import { Cloud, Droplets, Wind, Thermometer, Sun, Eye } from 'lucide-react'
 import { useWeather } from '@/lib/queries/use-weather'
 import { BackToDashboard } from './BackToDashboard'
+import { PageTransition } from '@/components/PageTransition'
 
 export function WeatherFullPage() {
   const { data, isLoading, isError } = useWeather('Perth,AU')
 
   return (
+    <PageTransition>
     <div className="p-6 max-w-7xl mx-auto">
       <BackToDashboard />
       <h1
@@ -219,5 +221,6 @@ export function WeatherFullPage() {
         </>
       )}
     </div>
+    </PageTransition>
   )
 }

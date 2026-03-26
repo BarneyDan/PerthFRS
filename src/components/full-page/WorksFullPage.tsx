@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react'
 import { useWorksRequests } from '@/lib/queries/use-works'
 import type { WorksStatus, WorksPriority } from '@/lib/data/types'
 import { BackToDashboard } from './BackToDashboard'
+import { PageTransition } from '@/components/PageTransition'
 import {
   Select,
   SelectTrigger,
@@ -76,6 +77,7 @@ export function WorksFullPage() {
   )
 
   return (
+    <PageTransition>
     <div className="p-6 max-w-7xl mx-auto">
       <BackToDashboard />
       <h1
@@ -207,5 +209,6 @@ export function WorksFullPage() {
         </div>
       )}
     </div>
+    </PageTransition>
   )
 }

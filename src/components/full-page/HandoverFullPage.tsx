@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useHandoverChecklist, useHandoverNotes } from '@/lib/queries/use-handover'
 import type { Shift } from '@/lib/data/types'
 import { BackToDashboard } from './BackToDashboard'
+import { PageTransition } from '@/components/PageTransition'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 
 function getTodayDate(): string {
@@ -32,6 +33,7 @@ export function HandoverFullPage() {
   )
 
   return (
+    <PageTransition>
     <div className="p-6 max-w-7xl mx-auto">
       <BackToDashboard />
       <h1
@@ -207,5 +209,6 @@ export function HandoverFullPage() {
         </div>
       )}
     </div>
+    </PageTransition>
   )
 }
