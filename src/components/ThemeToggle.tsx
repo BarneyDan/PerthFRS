@@ -3,15 +3,12 @@
 import { useTheme } from 'next-themes'
 import { Sun, Moon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { useEffect, useState } from 'react'
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const { theme, setTheme, resolvedTheme } = useTheme()
 
-  useEffect(() => setMounted(true), [])
-
-  if (!mounted) return <div className="w-9 h-9" /> // placeholder to avoid layout shift
+  // Use resolvedTheme (undefined on server) to avoid hydration mismatch
+  if (!resolvedTheme) return <div className="w-9 h-9" suppressHydrationWarning />
 
   return (
     <Button
@@ -21,7 +18,7 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
       className="cursor-pointer"
     >
-      {theme === 'dark' ? (
+      {resolvedTheme === 'dark' ? (
         <Sun className="h-5 w-5" style={{ color: 'var(--accent-amber)' }} />
       ) : (
         <Moon className="h-5 w-5" style={{ color: 'var(--text-secondary)' }} />

@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# superpowers
+.superpowers/
+
+# local env files
+.env.local
+.env.production

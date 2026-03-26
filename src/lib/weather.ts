@@ -42,7 +42,32 @@ function windDegreesToDirection(degrees: number): string {
   return dirs[Math.round(degrees / 45) % 8]
 }
 
-function mapOpenMeteoResponse(data: any): WeatherData {
+interface OpenMeteoResponse {
+  current: {
+    weather_code: number
+    temperature_2m: number
+    wind_speed_10m: number
+    wind_direction_10m: number
+    relative_humidity_2m: number
+  }
+  hourly: {
+    time: string[]
+    temperature_2m: number[]
+    weather_code: number[]
+    precipitation_probability: number[]
+  }
+  daily: {
+    time: string[]
+    weather_code: number[]
+    temperature_2m_max: number[]
+    temperature_2m_min: number[]
+    precipitation_probability_max: number[]
+    wind_speed_10m_max: number[]
+    uv_index_max: number[]
+  }
+}
+
+function mapOpenMeteoResponse(data: OpenMeteoResponse): WeatherData {
   const { condition, icon } = weatherCodeToCondition(data.current.weather_code)
   return {
     current: {

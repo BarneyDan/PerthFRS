@@ -9,7 +9,7 @@ import { ArrowLeft } from 'lucide-react'
 export function Header() {
   const [time, setTime] = useState('')
   const pathname = usePathname()
-  const isSubPage = pathname !== '/' && !pathname.startsWith('/admin')
+  const isSubPage = !!pathname && pathname !== '/' && !pathname.startsWith('/admin')
 
   useEffect(() => {
     const update = () => {

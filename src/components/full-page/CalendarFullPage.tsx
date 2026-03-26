@@ -66,9 +66,9 @@ function getWeekRange(date: Date) {
 }
 
 export function CalendarFullPage() {
-  const today = new Date()
-  const [currentYear, setCurrentYear] = useState(today.getFullYear())
-  const [currentMonth, setCurrentMonth] = useState(today.getMonth())
+  const todayDate = useMemo(() => new Date(), [])
+  const [currentYear, setCurrentYear] = useState(todayDate.getFullYear())
+  const [currentMonth, setCurrentMonth] = useState(todayDate.getMonth())
   const [view, setView] = useState<'month' | 'week'>('month')
   const [enabledTypes, setEnabledTypes] = useState<Set<EventType>>(
     new Set(EVENT_TYPES)
@@ -78,8 +78,8 @@ export function CalendarFullPage() {
     if (view === 'month') {
       return getMonthRange(currentYear, currentMonth)
     }
-    return getWeekRange(new Date(currentYear, currentMonth, today.getDate()))
-  }, [currentYear, currentMonth, view, today])
+    return getWeekRange(new Date(currentYear, currentMonth, todayDate.getDate()))
+  }, [currentYear, currentMonth, view, todayDate])
 
   const { data: events, isLoading: eventsLoading } = useCalendarEvents(range)
   const { data: roster, isLoading: rosterLoading } = useShiftRoster(range)
@@ -155,7 +155,7 @@ export function CalendarFullPage() {
         setCurrentMonth((m) => m - 1)
       }
     } else {
-      const d = new Date(currentYear, currentMonth, today.getDate() - 7)
+      const d = new Date(currentYear, currentMonth, todayDate.getDate() - 7)
       setCurrentYear(d.getFullYear())
       setCurrentMonth(d.getMonth())
     }
@@ -170,7 +170,7 @@ export function CalendarFullPage() {
         setCurrentMonth((m) => m + 1)
       }
     } else {
-      const d = new Date(currentYear, currentMonth, today.getDate() + 7)
+      const d = new Date(currentYear, currentMonth, todayDate.getDate() + 7)
       setCurrentYear(d.getFullYear())
       setCurrentMonth(d.getMonth())
     }
@@ -193,7 +193,7 @@ export function CalendarFullPage() {
     year: 'numeric',
   })
 
-  const todayStr = today.toISOString().split('T')[0]
+  const todayStr = todayDate.toISOString().split('T')[0]
 
   return (
     <PageTransition>

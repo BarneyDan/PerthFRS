@@ -80,7 +80,7 @@ export function FaultsFullPage() {
     if (filterPriority !== 'all') f.priority = filterPriority as FaultPriority
     if (filterStatus !== 'all') f.status = filterStatus as FaultStatus
     return f
-  }, [filterPriority, filterStatus])
+  }, [filterAppliance, filterPriority, filterStatus])
 
   const { data: faults, isLoading: faultsLoading } = useFaultRequests(queryFilters)
   const { data: appliances, isLoading: appliancesLoading } = useAppliances()
